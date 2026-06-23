@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: notes-buddy-backend-java
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:notes_platform}
+    username: ${POSTGRES_USER:admin}
+    password: ${POSTGRES_PASS:password123}
+    hikari:
+      maximum-pool-size: 10
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  mail:
+    host: ${SMTP_HOST:smtp-relay.brevo.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASS:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=10m
+
+notesbuddy:
+  jwt:
+    secret: ${JWT_SALT:a*string*secret*at*least*256*bits*long}
+    expiration: 365d
+  admin:
+    username: ${ADMIN_USERNAME:strika@gmail.com}
+    password: ${ADMIN_PASSWORD:strika_first_deployment_T26}
+  storage:
+    endpoint: http://localhost:9000
+    access-key: admin
+    secret-key: password123
+    bucket: ${BUCKET:notesbuddy}
+    region: us-east-1
+  clamav:
+    host: ${CLAMSCAN_HOST:localhost}
+    port: ${CLAMSCAN_PORT:3310}
+  smtp:
+    sender: ${SMTP_SENDER:verifynotesbuddy@gmail.com}
+  frontend:
+    url: ${FRONTEND_URL:https://notesbuddy-rosy.vercel.app}
+    url-local: ${FRONTEND_URL_LOCAL:http://localhost:5173}
